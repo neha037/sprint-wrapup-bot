@@ -1,6 +1,6 @@
 # Manual sprint wrap-up preview
 
-Rules version: pilot-v3.
+Rules version: pilot-v3.1.
 
 Generate the five-section preview from verified dated evidence, with explicit limitations. This version accepts provisional sprint selection and excludes status-at-closure delivery totals.
 
@@ -44,9 +44,9 @@ Missing or conflicting required window metadata still requires a diagnostic. Do 
 
 ## Collect the supported evidence
 
-1. Query accessible issues for the chosen sprint across projects, including unfinished work. Retain the exact query, ordering and continuation evidence. Attempt all pages; if collection is partial or completeness unknown, label that scope instead of withholding the preview.
+1. Query accessible issues for the chosen sprint across projects, including unfinished work. Prefer native continuation tokens/offsets. If unavailable, follow the rules' exclusion-based paging using all saved seen IDs or keys and an unchanged base predicate. Do not use a `key > LAST_KEY`/`key < LAST_KEY` cutoff to claim cross-project completeness. Retain query/order/page evidence and deduplicate each batch; a failed, truncated or no-progress sequence remains Partial or Unknown.
 2. A successful empty query is valid: show that no visible records were returned, without asserting the team did no work. A failed/unavailable issue query that produces no usable response is a missing minimum.
-3. Inspect available issue context, comment pages and linked PR/CI records. Attempt relevant complete threads and additional pages where supported. Record which issues, comments, PR pages and runs were actually inspected and which remain unread.
+3. Inspect available issue context, comment pages and linked PR/CI records. Attempt relevant complete threads and additional pages where supported. Record which issues, comments, PR pages and runs were actually inspected and which remain unread. Keep a reviewed-issue ledger and per-project retrieved/reviewed counts. If continuing the review in batches, retain result references and explicit progress without assuming a cross-run durable store.
 4. Use event/message timestamps within the sprint window. Current issue status or assignee is context only. A current PR head or green check badge is not proof of historical state.
 5. Search the configured discussion source. Thread start/last-reply times are discovery filters only. A finding needs an individual message timestamp and citation. Missing or empty indexed results with unknown coverage must be disclosed.
 6. Preserve raw evidence in authorised result/run storage. Do not commit private content or generated reports to the public repository.
@@ -69,7 +69,7 @@ Before replying, verify:
 
 - Minimum private inputs, a usable closed candidate/window and a successful issue query are established.
 - Selection is labelled Provisional wherever completeness, ownership or ranking metadata is not established.
-- Counts are reproducible retrieved-record counts with visible scope, not delivery totals.
+- Counts are reproducible retrieved-record counts with valid paging completion evidence, not delivery totals. A changed count is reconciled against the prior query/paging method. Retrieved versus detailed-reviewed scope and project coverage are explicit.
 - Every finding has supporting evidence and an eligible timestamp; current fields and thread-level dates are not used as historical proof.
 - All five configured headings appear, missing-source limitations are visible and no template tokens remain.
 - The result is clearly PREVIEW and stays in the current authorised private conversation, without mentions or report-publishing calls.

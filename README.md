@@ -2,7 +2,7 @@
 
 Prepare a manual, five-section retrospective preview from verified dated evidence. The pilot uses accessible Jira issues and comments, linked PR/CI records, and relevant discussions. It discloses incomplete sources and omits status-at-closure delivery totals.
 
-Source repository: [neha037/sprint-wrapup-bot](https://github.com/neha037/sprint-wrapup-bot). Entrypoint: [prompts/sprint-wrap-up-pilot.md](prompts/sprint-wrap-up-pilot.md). Rules version: pilot-v3.
+Source repository: [neha037/sprint-wrapup-bot](https://github.com/neha037/sprint-wrapup-bot). Entrypoint: [prompts/sprint-wrap-up-pilot.md](prompts/sprint-wrap-up-pilot.md). Rules version: pilot-v3.1.
 
 ## What this version does
 
@@ -47,7 +47,7 @@ Return the report as an ordinary reply in that same private conversation, or as 
 
 Register or explicitly load the entrypoint and all referenced files from the same reviewed commit. Supply the real runtime inputs separately. A suitable request is:
 
-> Load the reviewed pilot-v3 workflow and private runtime inputs. Resolve the most recent usable returned closed-sprint candidate, label selection provisional unless completeness is established, and generate the five-section preview here. Include source limitations and no status-at-closure totals.
+> Load the reviewed pilot-v3.1 workflow and private runtime inputs. Resolve the most recent usable returned closed-sprint candidate, label selection provisional unless completeness is established, and generate the five-section preview here. Include source limitations and no status-at-closure totals.
 
 The minimum is a usable closed candidate and a successful issue query for it, even when that query returns no visible records or only a partial listing. Collect all accessible pages and relevant evidence where supported. Explain unfinished collection and do not claim the whole sprint was analysed.
 
@@ -63,7 +63,9 @@ Review the findings against their sources, check provisional-selection wording a
 - CI checks are green now but historical state is unknown: do not call the sprint-end checks green.
 - A comment was edited after closure: do not assert its current body was known at closure without a historical version.
 - A Slack thread timestamp is in range but individual message times are absent: use it for discovery, not as a dated finding.
-- Some comments or PR pages remain unread: disclose the inspected scope; do not imply complete review.
+- Cross-project key-range continuation returns an empty batch: do not infer the original query is complete. Use native paging or validated seen-ID/key exclusions.
+- Some comments or PR pages remain unread: disclose reviewed issue keys and per-project retrieved/reviewed coverage; do not imply complete review.
+- A later preview changes the retrieved count: reconcile the actual paging/query difference and correct the earlier completeness claim.
 - No usable discussions or lessons were found: retain the section and describe the evidence gap.
 - The future channel is not configured: return the preview in the current authorised DM.
 - The issue query returns zero visible records successfully: show empty sections without asserting that the team did no work.

@@ -1,6 +1,6 @@
 # Sprint wrap-up analysis rules
 
-Rules version: pilot-v3.
+Rules version: pilot-v3.1.
 
 Use these rules with [config.json](config.json), private runtime inputs and the [report template](report-template.md). This revision produces a preview from supported dated evidence. It does not calculate status-at-closure delivery totals.
 
@@ -53,9 +53,19 @@ Do not place later events into the sprint narrative. Current titles or labels ma
 
 Attempt the full accessible sprint issue query across projects, including unfinished work. Do not add a filter restricting it to the board's display project. Retain the query, order, continuation behaviour and known visibility restrictions.
 
+Prefer a provider continuation token or offset tied to the unchanged base query. Do not treat a range such as `key > LAST_KEY` or `key < LAST_KEY` as a safe cross-project continuation just because results use `ORDER BY key`. A successful empty range query does not establish that the original cross-project population is exhausted.
+
+When native paging is unavailable but the authenticated query supports set exclusions, keep the original base predicate and query for records not yet seen: add an `id NOT IN (...)` clause using all saved numeric issue IDs, or `key NOT IN (...)` using all saved canonical keys if IDs are unavailable. Build the exclusions from retained records, preferably in Python, instead of manually reconstructing the list. Preserve the base scope and ordering, deduplicate every batch, and continue until a successful empty result for the same base predicate with all seen records excluded. These are schematic clauses; populate them through the provider's supported JQL input.
+
+If a query-length limit, truncation, repeated records, no progress or a failed read prevents that sequence, label coverage Partial or Unknown. Never substitute an empty key-range query for a terminal native page or validated exclusion query.
+
 Deduplicate by issue ID where available, otherwise by canonical issue key, and record the basis. An exact retrieved-record count requires retained records and a reproducible calculation. It is not a delivery total or a count of every issue visible to other identities.
 
+If a prior preview's count changes, explain the observed change in query, paging or visibility and correct the earlier completeness claim. Do not invent a permission change as the explanation.
+
 If issue paging stops early or completion cannot be verified, label issue-list coverage Partial or Unknown. A successful first page is enough for a limited preview, but not a claim that the whole sprint was analysed. A successful zero-result query means no issues were returned to this integration; it does not prove the team did no work.
+
+Keep a review ledger separating retrieved issues from issues whose comments/links received detailed inspection. Record reviewed issue IDs/keys, partial or unreviewed items, and per-project retrieved/reviewed counts when available. Do not equate a complete issue listing with complete evidence review; identify projects with no detailed review.
 
 Collect comment pages and linked PR/CI evidence for the retrieved issues as far as supported. Attempt complete relevant comment threads and additional PR/timeline pages where available. If time, tool limits or failed reads leave records uninspected, describe the reviewed scope and remaining pages. Do not silently cap collection or imply that a sample is exhaustive.
 

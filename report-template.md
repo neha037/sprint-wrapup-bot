@@ -1,6 +1,6 @@
 # Sprint wrap-up preview template
 
-Rules version: pilot-v3.
+Rules version: pilot-v3.1.
 
 Use this with the [analysis rules](analysis-rules.md). All double-brace tokens are placeholders and must be replaced or omitted as instructed. This template is the content of one logical private preview response. It does not authorise channel publication.
 
@@ -25,7 +25,7 @@ Board: {{BOARD_LABEL_AND_ID}}
 Sprint ID: {{SPRINT_ID}} | Selected: {{SELECTED_AT_UTC}}
 Selection: {{VERIFIED_OR_PROVISIONAL_LABEL_AND_REASON}}
 Evidence window: {{START_UTC}} â†’ {{ACTUAL_CLOSE_UTC}}
-Rules: pilot-v3 | Generated: {{GENERATED_UTC}}
+Rules: pilot-v3.1 | Generated: {{GENERATED_UTC}}
 
 Retrieved issue records: {{REPRODUCIBLE_UNIQUE_COUNT_OR_NOT_ESTABLISHED}}.
 Issue-list coverage: {{COMPLETE_FOR_VISIBLE_QUERY_PARTIAL_OR_UNKNOWN_AND_REASON}}.
@@ -104,13 +104,16 @@ Omit either pattern when there are no actions of that type. If both are empty: â
 ```text
 *Coverage and limitations*
 Sprint selection: {{LISTING_SCOPE_COMPLETION_EVIDENCE_AND_OWNERSHIP_LIMITS}}.
-Jira: {{QUERY_PAGING_RETRIEVED_RECORD_SCOPE_AND_COMMENT_REVIEW_COVERAGE}}.
+Jira: {{QUERY_PAGING_METHOD_COMPLETION_EVIDENCE_AND_RETRIEVED_RECORD_SCOPE}}.
+Detailed review: {{REVIEWED_ISSUE_COUNT_OR_UNKNOWN}} of {{RETRIEVED_UNIQUE_COUNT_OR_UNKNOWN}} retrieved issues; {{REVIEWED_KEYS_OR_PRIVATE_LEDGER_REFERENCE}}.
+Projects: {{PER_PROJECT_RETRIEVED_AND_REVIEWED_COUNTS_OR_UNKNOWN}}.
+{{PRIOR_COUNT_CORRECTION_AND_OBSERVED_REASON_IF_APPLICABLE}}
 PRs/CI: {{EXAMINED_RECORDS_PAGES_RUNS_COMMITS_AND_UNREAD_LIMITS}}.
 Discussions: {{SOURCE_CHANNEL_SEARCH_SCOPE_MESSAGE_CITATIONS_AND_KNOWN_OR_UNKNOWN_FRESHNESS}}.
 Historical status: {{AVAILABLE_OR_UNAVAILABLE}}; no status-at-closure delivery totals calculated.
 {{OTHER_LIMITATIONS_AND_EFFECT_ON_FINDINGS}}
 {{SELECTION_NOTE_IF_ADDITIONAL_FINDINGS_EXIST}}
-Loaded: {{REPOSITORY_AND_COMMIT}} | pilot-v3.
+Loaded: {{REPOSITORY_AND_COMMIT}} | pilot-v3.1.
 Private inputs: {{USED_FOR_THIS_RUN_OR_CONFIRMED_EXISTING_PRIVATE_CONFIGURATION}}.
 ```
 
