@@ -1,7 +1,10 @@
 {
-  "rulesVersion": "pilot-v2",
+  "rulesVersion": "pilot-v3",
   "mode": "manual",
+  "previewOnly": true,
   "publishByDefault": false,
+  "allowProvisionalSprintSelection": true,
+  "includeStatusAtClosureTotals": false,
   "runtimeInputs": [
     "jiraSite",
     "boardId",
@@ -25,10 +28,11 @@
     "reportTemplate": "report-template.md"
   },
   "_notes": {
-    "runtimeInputs": "Supply real values through the private manual request or private Chai task instructions. The example contains no defaults and the ignored local file is not available to a remote bot.",
-    "sprintSelection": "Every invocation lists all closed-sprint pages, keeps sprints owned by the configured board, and selects the greatest actual completeDate. Numeric ID breaks equal-date ties only.",
-    "files": "Public workflow files load from one reviewed commit. Private runtime inputs are supplied separately.",
-    "history": "Fetch all issue, comment and changelog pages. There is no backfill cap.",
-    "posting": "Preview is the default. Runtime inputs do not grant permissions; publication requires an explicit request and the Chai tool's permitted destination."
+    "runtimeInputs": "Provide real values privately in the current request or approved private task instructions. An ignored local file is not available to a remote bot.",
+    "sprintSelection": "Resolve afresh on every invocation. If listing completeness or ranking metadata cannot be established, label the selected returned closed candidate provisional.",
+    "preview": "Return the proposed report only in the existing authorised private conversation. Do not create a channel report, new report thread, or schedule.",
+    "counts": "A retrieved-record count is not a sprint or delivery total. Omit all status-at-closure delivery totals in this version.",
+    "evidence": "Use timestamped evidence within the selected sprint window. Current issue status and current CI badges are not historical proof.",
+    "files": "Load the public workflow files from one reviewed commit. Private runtime inputs are supplied separately."
   }
 }

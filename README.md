@@ -1,60 +1,71 @@
 # Sprint wrap-up pilot
 
-Generate a manual report for the configured board's latest closed sprint. The workflow analyses accessible Jira work across that sprint's projects, linked PRs and CI, and relevant discussions. Review the report in a test channel before adding recurring execution.
+Prepare a manual, five-section retrospective preview from verified dated evidence. The pilot uses accessible Jira issues and comments, linked PR/CI records, and relevant discussions. It discloses incomplete sources and omits status-at-closure delivery totals.
 
-Source repository: [neha037/sprint-wrapup-bot](https://github.com/neha037/sprint-wrapup-bot). Manual entrypoint: [prompts/sprint-wrap-up-pilot.md](prompts/sprint-wrap-up-pilot.md).
+Source repository: [neha037/sprint-wrapup-bot](https://github.com/neha037/sprint-wrapup-bot). Entrypoint: [prompts/sprint-wrap-up-pilot.md](prompts/sprint-wrap-up-pilot.md). Rules version: pilot-v3.
 
-## Public workflow and private inputs
+## What this version does
 
-The repository contains reusable [analysis rules](analysis-rules.md), a [report template](report-template.md), the manual playbook, and generic [configuration](config.json). These are pilot-v2 instructions for review; an automated collector/helper and live integration validation are still pending.
+Chai gathers evidence through its existing integrations, preserves result references, uses its available Python analysis runtime for record checks and calculations, and writes a preview in the existing authorised private conversation.
 
-Supply these workflow inputs privately to the bot:
+The preview keeps all five retrospective sections. A section with no qualifying evidence uses an explicit empty state. Missing board-column configuration, issue changelogs or Slack coverage no longer prevents a preview from supported dated evidence.
 
-- `jiraSite`: the Jira site to use with its configured integration.
+The repository supplies instructions, a [report template](report-template.md), [analysis rules](analysis-rules.md) and generic [configuration](config.json). It does not contain an automated collector or a required Python helper script. The live pilot must still be exercised and reviewed.
+
+## Private runtime inputs
+
+Provide these workflow inputs privately to the bot:
+
+- `jiraSite`: the Jira site for its configured integration.
 - `boardId`: the numeric team board ID.
-- `sourceChannel`: the discussion channel to search.
-- `outputChannel`: the permitted pilot destination.
+- `sourceChannel`: the discussion source to search.
+- `outputChannel`: the intended later test-report destination.
 
-These names are this workflow's input contract, not a claim about native Chai YAML fields. Put the values in an authorised manual request or have the Chai maintainers include the input block in the test task's private instructions. The bot uses its existing Jira, repository and Slack credentials.
+These are this workflow's input names, not native Chai YAML fields. Use an authorised manual request or approved private task instructions. Per-run inputs are sufficient for testing; the bot must not claim persistence without an actual supported save.
 
-[runtime.example.json](runtime.example.json) shows the input shape with empty values. It is not a working configuration. A missing or conflicting required input stops the run; values must not be guessed from repository history or another team's setup.
+[runtime.example.json](runtime.example.json) contains null placeholders, not working defaults. An ignored `runtime.local.json` can preserve a developer's copy for the private handoff. It is not committed or delivered to a remote bot automatically.
 
-An ignored `runtime.local.json` can preserve a developer's values locally for the private handoff. It is not committed or sent to Chai automatically. A remote Chai run needs its own private input block; a file on a laptop is not a remote data source.
+Keep real runtime inputs and generated evidence out of Git. This repository contains generic workflow files.
 
-Keep real runtime inputs and generated evidence out of Git. Only generic workflow files belong in this repository.
+## Sprint selection and its limitations
 
-## Select the latest closed sprint
+On every invocation, attempt to identify the configured board's latest closed sprint from a fresh listing. Prefer candidates whose originating board is verified to match; exclude known foreign-origin sprints. Rank eligible returned candidates by actual completion time, not name, numeric ID or page position.
 
-On every new invocation, read all closed-sprint pages for the configured board. Jira can include sprints whose originating board is different; keep only candidates whose verified `originBoardId` matches the configured board.
+Call the selection verified only when all relevant listing pages and ownership/ranking metadata are accounted for, or an authoritative native helper demonstrably guarantees that completeness. An untruncated displayed list alone does not prove upstream completeness.
 
-Select the candidate with the latest actual `completeDate`, comparing parsed UTC instants. Sprint name, numeric ID, planned end date and page order do not establish recency. Numeric ID is only a deterministic tie-breaker when actual completion times are equal.
+When that guarantee is unavailable, use the most recently completed usable returned candidate and label the selection **Provisional** in the preview. Explain any unknown ownership or ranking metadata. This preview does not certify the latest closed sprint.
 
-Fetch missing ownership or completion metadata before selecting. If the latest candidate cannot be established, or no matching closed sprint exists, return a diagnostic instead of reusing a cached ID or the active sprint. Record the chosen ID and selection time and keep that sprint fixed for the rest of the run.
+A candidate needs a known ID, closed state, usable start time and actual completion time. Complete listing metadata may supply these fields; a matching structured Jira Sprint field may fill candidate details without proving listing completeness. Do not require a separate sprint lookup when the necessary metadata is already established. Conflicting or missing reporting-window metadata remains a diagnostic.
 
-## Connect the manual workflow
+## Preview in a DM
 
-Provide the Chai maintainers with the readable repository URL, reviewed commit and entrypoint. Public workflow files must be loaded from the same commit. Supply the private input block separately and grant only the required source access and output-channel permission.
+An authorised DM using an existing persona is valid for the pilot while channel onboarding is pending. Its footer identifies the answering persona, not a target-channel mapping. Do not block a DM preview on the future channel's mapping or posting permission.
 
-Check the test persona's audience before including private discussions. Keep existing production persona instructions, channel mappings and shared source profiles unchanged. File presence or a public repository alone does not register the workflow or grant access to internal systems.
+Return the report as an ordinary reply in that same private conversation, or as a private host artifact. This revision does not publish a channel report, create a report thread, persist private inputs, or configure scheduling. Test the eventual channel persona's integrations separately when it is ready.
 
-After registration, a suitable request in the authorised test context is:
+## Run and review
 
-> Load the reviewed pilot-v2 playbook, rules and template, together with the private runtime inputs configured for this test task. Resolve the board's latest closed sprint now and generate a preview. Return the evidence and coverage checks. Do not publish the preview.
+Register or explicitly load the entrypoint and all referenced files from the same reviewed commit. Supply the real runtime inputs separately. A suitable request is:
 
-Review the selected sprint, fetched population, counts, source coverage and wording before requesting one test publication. An uncertain send outcome must be reconciled with the existing thread before retrying.
+> Load the reviewed pilot-v3 workflow and private runtime inputs. Resolve the most recent usable returned closed-sprint candidate, label selection provisional unless completeness is established, and generate the five-section preview here. Include source limitations and no status-at-closure totals.
 
-## Review cases and pilot acceptance
+The minimum is a usable closed candidate and a successful issue query for it, even when that query returns no visible records or only a partial listing. Collect all accessible pages and relevant evidence where supported. Explain unfinished collection and do not claim the whole sprint was analysed.
 
-Exercise these cases without publishing fabricated findings:
+Review the findings against their sources, check provisional-selection wording and assess readability. The preview must remain useful without invented lessons, causal claims or delivery figures.
 
-- The newest closed sprint is on a later page; a higher-ID sprint closed earlier.
-- A newer foreign-origin sprint appears in the board listing.
-- Two owned sprints share a completion timestamp; an ownership or date field is missing; no eligible closed sprint exists.
-- An issue was already Done before start, reopened during the sprint, or remained open after its PR merged.
-- CI recovered before closure or first failed after closure.
-- Several issues share a PR; discussion search is stale; a section has no supported findings.
-- Jira pagination/history is incomplete; a linked PR/CI or discussion source is unavailable.
+## Review cases
 
-The preview must reconcile counts, retain all five sections and support every finding with evidence. Demonstrate a live read of each intended source type before calling the full integration validated. A partial-source report validates only sources actually exercised.
+- A later listing page cannot be verified: produce a provisional selection, not a certified latest-sprint claim.
+- A known foreign-origin sprint closed later: exclude it. Unknown ownership keeps selection provisional.
+- The selected candidate's actual completion time is missing or conflicts: return a diagnostic.
+- A current issue is Closed with no historical transitions: use it as current context, not as proof of completion during the sprint.
+- A PR merged within the window: report that merge; do not infer release.
+- CI checks are green now but historical state is unknown: do not call the sprint-end checks green.
+- A comment was edited after closure: do not assert its current body was known at closure without a historical version.
+- A Slack thread timestamp is in range but individual message times are absent: use it for discovery, not as a dated finding.
+- Some comments or PR pages remain unread: disclose the inspected scope; do not imply complete review.
+- No usable discussions or lessons were found: retain the section and describe the evidence gap.
+- The future channel is not configured: return the preview in the current authorised DM.
+- The issue query returns zero visible records successfully: show empty sections without asserting that the team did no work.
 
-After the report is useful and accurate, discuss production access and a manual production run. Scheduling remains a later step.
+Verified latest-closed selection, historical metrics, private configuration persistence, channel delivery and cross-run scheduling controls remain later validation work.

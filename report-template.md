@@ -1,93 +1,95 @@
-# Sprint wrap-up report template
+# Sprint wrap-up preview template
 
-Rules version: pilot-v2.
+Rules version: pilot-v3.
 
-Render this format using the [analysis rules](analysis-rules.md). Double-brace tokens are placeholders, not example findings. Replace every token before publishing. Validate the publication gate before rendering the normal report.
+Use this with the [analysis rules](analysis-rules.md). All double-brace tokens are placeholders and must be replaced or omitted as instructed. This template is the content of one logical private preview response. It does not authorise channel publication.
 
 ## Rendering conventions
 
-- Use one parent message and five named sections in its thread.
-- Preserve the exact section names below and the TEST label.
-- Send the contents of the example blocks as messages, without code fences or the surrounding authoring notes.
-- Use Slack-native links, for example `<https://example.atlassian.net/browse/DEMO-123|DEMO-123>`; the site and key here illustrate syntax, not a pilot finding. Use full issue keys.
-- Label every finding Recorded fact, Interpretation, Recorded action or Suggested action.
-- Use at most the configured five findings per non-action section, with a concise claim, evidence and any necessary qualification.
-- Aim for a parent under 1,500 characters and replies under 2,500 characters. These are readability targets, not asserted platform limits. Split long replies at finding boundaries, repeat the section heading with “continued”, and keep the same parent thread.
-- Keep documented follow-ups visible even if Action needs more than one reply. Keep suggested actions within the configured limit.
-- Avoid automatic user or channel mentions in the pilot. Plain owner names are sufficient.
-- Retain the complete evidence record for review; do not paste raw API responses, credentials or the full issue ledger into Slack.
-- This is not a template to publish while its tokens or reviewer notes remain present.
+- Return an ordinary reply in the current authorised DM/private conversation, or a private host artifact.
+- Show the proposed summary, the five exact retrospective sections and coverage notes. Do not create an actual report parent/thread.
+- Use Slack-native links, for example `<https://example.atlassian.net/browse/DEMO-123|DEMO-123>`. This example is syntax, not a finding.
+- Send readable content, without these authoring notes or the code fences used below to show the format.
+- Label observations Recorded fact or Interpretation and actions Recorded action or Suggested action.
+- Use at most the configured five findings per non-action section and five suggested actions. Split long ordinary replies if the host requires it, keeping the same private conversation.
+- Use plain owner names only; no automatic user/channel mentions.
+- Omit exact record counts when not reproducible; never fill unavailable values with zero.
+- Do not introduce historical Done/Open/completion totals or historical check-state claims.
+- Keep evidence and limitations concise. Keep full raw results and the evidence ledger in authorised run storage.
 
-## Parent message
+## Proposed summary
 
 ```text
-*TEST — {{SPRINT_NAME}} wrap-up*
-Board: {{BOARD_NAME}} ({{BOARD_ID}})
-Selection: latest closed | Sprint ID: {{SPRINT_ID}} | Selected: {{SELECTED_AT_UTC}}
-Window: {{START_UTC}} → {{ACTUAL_CLOSE_UTC}}
-Rules: pilot-v2 | Generated: {{GENERATED_UTC}}
+*PREVIEW — {{SPRINT_NAME}} wrap-up*
+Board: {{BOARD_LABEL_AND_ID}}
+Sprint ID: {{SPRINT_ID}} | Selected: {{SELECTED_AT_UTC}}
+Selection: {{VERIFIED_OR_PROVISIONAL_LABEL_AND_REASON}}
+Evidence window: {{START_UTC}} → {{ACTUAL_CLOSE_UTC}}
+Rules: pilot-v3 | Generated: {{GENERATED_UTC}}
 
-Accessible issues returned for the closed sprint: {{TOTAL}}
-Done at closure: {{DONE_AT_CLOSE}} | Open at closure: {{OPEN_AT_CLOSE}}
-Newly completed during sprint: {{NEWLY_COMPLETED}}
+Retrieved issue records: {{REPRODUCIBLE_UNIQUE_COUNT_OR_NOT_ESTABLISHED}}.
+Issue-list coverage: {{COMPLETE_FOR_VISIBLE_QUERY_PARTIAL_OR_UNKNOWN_AND_REASON}}.
 
-{{ONE_OR_TWO_EVIDENCE_BACKED_SUMMARY_SENTENCES}}
-
-Coverage: {{JIRA_COVERAGE}}; {{LINKED_PR_CI_COVERAGE}}; {{SLACK_COVERAGE}}.
-{{COVERAGE_WARNING_IF_NEEDED}}
-Five retrospective sections follow in this thread.
+{{ONE_OR_TWO_SUPPORTED_SUMMARY_SENTENCES}}
+This preview omits status-at-closure delivery totals.
 ```
 
-The summary must be supported by findings in the thread. Keep it neutral when no broad conclusion is justified. Do not report “all sources complete” for successful indexed Slack searches.
+When selection is not certified, use: “Provisional — most recent usable returned closed candidate; {{MISSING_GUARANTEE}}.” Never shorten that to an unqualified “latest closed sprint.”
 
-## Thread section 1
+“Verified — latest closed sprint” is allowed only with the selection evidence required by the rules. The summary must be supported by findings below. No findings is a valid outcome; do not manufacture a positive or negative overall judgement.
+
+## What went well
 
 ```text
 *What went well*
 • [{{FINDING_ID}}] [{{RECORDED_FACT_OR_INTERPRETATION}}] {{SUPPORTED_OUTCOME_OR_IMPROVEMENT}}
-  Evidence: {{DIRECT_SOURCE_LINKS}}. {{NECESSARY_QUALIFICATION}}
+  Event: {{EVENT_UTC}}. Evidence: {{DIRECT_SOURCE_LINKS}}.
+  {{NECESSARY_QUALIFICATION}}
 ```
 
-Repeat the finding pattern as needed. If empty, use: “No qualifying positive outcome or improvement was documented in the collected evidence.”
+If empty: “No qualifying positive outcome or improvement was documented in the collected evidence.”
 
-## Thread section 2
+## What didn’t go well
 
 ```text
 *What didn’t go well*
 • [{{FINDING_ID}}] [{{RECORDED_FACT_OR_INTERPRETATION}}] {{DOCUMENTED_SETBACK_AND_EFFECT}}
-  Evidence: {{DIRECT_SOURCE_LINKS}}. {{NECESSARY_QUALIFICATION}}
+  Event/report: {{EVENT_UTC}}. Evidence: {{DIRECT_SOURCE_LINKS}}.
+  {{NECESSARY_QUALIFICATION}}
 ```
 
-If empty, use: “No qualifying setback was documented in the collected evidence.” This does not mean the sprint had no setbacks.
+If empty: “No qualifying setback was documented in the collected evidence.” This is a statement about the inspected evidence.
 
-## Thread section 3
+## Where are you stuck / confused? Challenges / Blockers?
 
 ```text
 *Where are you stuck / confused? Challenges / Blockers?*
-• [{{FINDING_ID}}] [{{RECORDED_FACT_OR_INTERPRETATION}}] {{BLOCKER_OR_RECORDED_QUESTION}}
-  State at closure: {{CONFIRMED_OPEN_REPORTED_OR_NO_ANSWER_FOUND}}
+• [{{FINDING_ID}}] [{{RECORDED_FACT_OR_INTERPRETATION}}] {{REPORTED_CHALLENGE_OR_QUESTION}}
+  Reported: {{EVENT_UTC}}. Resolution: {{SUPPORTED_RESOLUTION_OR_UNVERIFIED}}.
   Evidence: {{DIRECT_SOURCE_LINKS}}. {{NECESSARY_QUALIFICATION}}
 ```
 
-If empty, use: “No qualifying blocker or unanswered question was found in the collected evidence.” Include discussion-search limitations in coverage.
+For unresolved historical state: “Blocker reported during the sprint; resolution by closure unverified.”
 
-## Thread section 4
+If empty: “No qualifying challenge or question was found in the collected evidence.” Do not describe unknown discussion coverage as an absence of team discussion.
+
+## What have you learnt?
 
 ```text
 *What have you learnt?*
 • [{{FINDING_ID}}] [Recorded fact] {{EXPLICIT_DISCOVERY_DECISION_OR_LESSON}}
-  Evidence: {{DIRECT_SOURCE_LINKS}}. {{SUPPORTED_IMPLICATION_IF_RECORDED}}
+  Recorded: {{EVENT_UTC}}. Evidence: {{DIRECT_SOURCE_LINKS}}.
+  {{SUPPORTED_IMPLICATION_IF_RECORDED}}
 ```
 
-If empty, use: “No explicit lesson was documented in the collected evidence.”
+If empty: “No explicit lesson was documented in the collected evidence.”
 
-## Thread section 5
+## Action
 
 ```text
 *Action*
 • [{{ACTION_ID}}] [Recorded action] {{DOCUMENTED_FOLLOW_UP}}
-  Owner/date: {{DOCUMENTED_OWNER_AND_DATE_OR_NOT_RECORDED}}.
-  State at closure: {{DOCUMENTED_STATE_OR_NOT_RECORDED}}.
+  Recorded: {{EVENT_UTC}}. Owner/date: {{DOCUMENTED_VALUES_OR_NOT_RECORDED}}.
   Evidence: {{DIRECT_SOURCE_LINKS}}.
 
 • [{{ACTION_ID}}] [Suggested action] {{CONCRETE_NEXT_STEP}}
@@ -95,35 +97,35 @@ If empty, use: “No explicit lesson was documented in the collected evidence.�
   Owner/date to agree.
 ```
 
-Omit either pattern when there are no actions of that type. If both are empty, use: “No recorded follow-up or sufficiently supported suggested action was identified.”
+Omit either pattern when there are no actions of that type. If both are empty: “No recorded follow-up or sufficiently supported suggested action was identified.”
 
-## Coverage footer
-
-Append this to the final reply, splitting if needed:
+## Coverage and limitations
 
 ```text
-*Coverage and review*
-Selection: {{CLOSED_SPRINT_PAGINATION_AND_OWNERSHIP_AND_COMPLETION_RECEIPTS}}.
-Jira: {{ISSUES_AND_HISTORY_AND_COMMENT_PAGINATION_RECEIPTS}}.
-Done mapping: {{STATUS_IDS_IN_RIGHTMOST_COLUMN}}; captured {{MAPPING_FETCHED_UTC}}, applied to closure statuses.
-Linked PRs/CI: {{LINKS_DISCOVERED_READ_UNAVAILABLE_AND_EVENT_LIMITS}}.
-Discussions: indexed search of #{{SOURCE_CHANNEL}}, {{SEARCH_WINDOW_AND_SEARCH_SCOPE}}; index coverage through {{KNOWN_WATERMARK_OR_UNKNOWN}}.
-Scope: {{FINAL_SPRINT_LISTING_SCOPE_AND_ANY_REMOVED_WORK_LIMITATION}}.
-{{SELECTION_NOTE_IF_MORE_FINDINGS_EXIST_IN_REVIEW_RECORD}}
-{{UNAVAILABLE_SOURCES_AND_EFFECT_ON_CONCLUSIONS_OR_NONE_IDENTIFIED}}
+*Coverage and limitations*
+Sprint selection: {{LISTING_SCOPE_COMPLETION_EVIDENCE_AND_OWNERSHIP_LIMITS}}.
+Jira: {{QUERY_PAGING_RETRIEVED_RECORD_SCOPE_AND_COMMENT_REVIEW_COVERAGE}}.
+PRs/CI: {{EXAMINED_RECORDS_PAGES_RUNS_COMMITS_AND_UNREAD_LIMITS}}.
+Discussions: {{SOURCE_CHANNEL_SEARCH_SCOPE_MESSAGE_CITATIONS_AND_KNOWN_OR_UNKNOWN_FRESHNESS}}.
+Historical status: {{AVAILABLE_OR_UNAVAILABLE}}; no status-at-closure delivery totals calculated.
+{{OTHER_LIMITATIONS_AND_EFFECT_ON_FINDINGS}}
+{{SELECTION_NOTE_IF_ADDITIONAL_FINDINGS_EXIST}}
+Loaded: {{REPOSITORY_AND_COMMIT}} | pilot-v3.
+Private inputs: {{USED_FOR_THIS_RUN_OR_CONFIRMED_EXISTING_PRIVATE_CONFIGURATION}}.
 ```
 
-Do not fill unknown coverage or counts with zero. A fully paged Jira result still describes only issues accessible to the bot.
+An untruncated displayed sprint list alone is not upstream completion proof. Current-head checks are not a historical check snapshot. An empty indexed search with unknown freshness does not establish no discussion.
 
-## Diagnostic outcome when Jira is incomplete
+## Diagnostic only when minimum inputs are missing
 
-Return this instead of the normal summary and sections. Keep it as a preview unless publication of the diagnostic is explicitly requested for the test channel.
+Use this instead of the five-section preview only when the minimum cannot be established. Missing changelogs, board-column configuration or Slack coverage alone must not trigger this outcome.
 
 ```text
-*TEST — Sprint wrap-up not generated*
-Board: {{BOARD_ID}}
-Reason: {{MISSING_RUNTIME_INPUT_OR_SPRINT_SELECTION_OR_JIRA_FAILURE}}
-Fetched: {{KNOWN_PROGRESS_AND_PAGINATION_STATE}}
-Needed next: {{READ_ACCESS_OR_FETCH_OR_DATA_REPAIR_REQUIRED}}
-No normal sprint findings or delivery totals were published.
+*PREVIEW — Sprint wrap-up unavailable*
+Board: {{BOARD_ID_OR_UNKNOWN}}
+Missing minimum: {{RUNTIME_INPUT_USABLE_CLOSED_CANDIDATE_TIME_WINDOW_OR_SUCCESSFUL_ISSUE_QUERY}}
+Observed: {{VERIFIED_PROGRESS}}
+Needed next: {{SPECIFIC_READ_OR_CLARIFICATION}}
 ```
+
+Return the diagnostic in the current authorised private conversation. Do not publish it as a new channel post.
